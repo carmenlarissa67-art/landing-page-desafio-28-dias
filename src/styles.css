@@ -251,7 +251,6 @@ strong { font-weight: 500; }
   body { font-size: 17px; }
   .site-header { padding-block: 16px; }
   .wordmark { font-size: 24px; gap: 8px; }
-  .wordmark img { width: 30px; height: 30px; }
   .site-header nav a { font-size: 14px; }
   .site-header nav a:not([href="#demonstracao"]) { display: none; }
   .hero { padding-top: 24px; }
@@ -575,14 +574,6 @@ body.modal-aberto {
 .bloco-garantia { grid-column: 1; padding: 28px; background: var(--complementar-suave); border-radius: 0 48px 0 0; }
 .bloco-garantia h3 { font-size: 24px; margin-bottom: 10px; }
 .bloco-garantia p { font-size: 16px; margin: 0; }
-.barra-compra-fixa { display: none; }
-@media (max-width: 720px) {
-  .barra-compra-fixa { position: fixed; left: 12px; right: 12px; bottom: 12px; z-index: 60; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 16px; background: var(--base-pura); border: 1px solid var(--secundaria-borda); border-radius: 20px; box-shadow: 0 12px 32px rgba(0,0,0,.16); }
-  .barra-compra-fixa.oculta { display: none; }
-  .barra-compra-fixa .barra-preco { font-size: 14px; line-height: 1.4; }
-  .barra-compra-fixa .pill { min-height: 48px; padding: 12px 18px; white-space: nowrap; }
-  body { padding-bottom: 92px; }
-}
 
 /* ===============================================================
    VERDE PROFUNDO (19/12/2026, estilo escolhido pela Larissa)
@@ -773,8 +764,6 @@ input[type="checkbox"] { accent-color: var(--vp-dourado); }
   .cena-dor, .beneficios-grade, .para-quem-grade { grid-template-columns: 1fr; }
   .bloco-garantia { flex-direction: column; align-items: flex-start; }
   .fases-grade::before { display: none; }
-  .barra-compra-fixa { background: var(--vp-fundo-3); border-color: var(--vp-linha); color: var(--vp-creme-suave); box-shadow: 0 12px 32px rgba(0,0,0,.5); }
-  .barra-compra-fixa strong { color: var(--vp-creme); }
 }
 @media (prefers-reduced-motion: reduce) {
   .card-fase { opacity: 1; }

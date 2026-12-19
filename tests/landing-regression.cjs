@@ -150,7 +150,7 @@ test('checkout buttons open Kiwify, without a manual tracking handler', () => {
   assert.doesNotMatch(html, /<form\b/);
 });
 
-test('other CTAs advance to the next section and the mobile purchase bar exists', () => {
+test('other CTAs advance to the next section and there is no floating purchase bar', () => {
   const sections = [...html.matchAll(/<section\b[^>]*>[\s\S]*?<\/section>/g)].map(m => m[0]);
   const otherCtas = [...html.matchAll(/<a class="pill[^>]+href="#([^"]+)"[^>]*>/g)];
   assert.deepEqual(otherCtas.map(m => m[1]), ['como-funciona']);
@@ -160,7 +160,8 @@ test('other CTAs advance to the next section and the mobile purchase bar exists'
     const next = sections[index + 1] ?? html.match(/<footer\b[^>]*>/)[0];
     assert.match(next, new RegExp(`^<(?:section|footer)[^>]*id="${target}"`));
   }
-  assert.match(html, /barra-compra-fixa/);
+  assert.doesNotMatch(html, /barra-compra-fixa/);
+  assert.doesNotMatch(html, /class="wordmark"[^>]*><img/);
 });
 
 function luminance(hex) {
