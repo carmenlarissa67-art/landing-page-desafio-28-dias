@@ -22,13 +22,13 @@
 <meta name="twitter:description" content="O Meu Ritmo é um aplicativo com inteligência artificial que transforma suas responsabilidades, metas e prioridades em um plano personalizado de 28 dias.">
 <meta name="twitter:image" content="https://landing-page-desafio-28-dias.vercel.app/assets/og-image.jpg">
 
-<meta name="theme-color" content="#F7F3ED">
+<meta name="theme-color" content="#0E241A">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 
 <!-- Tipografia Meu Ritmo: Fahkwang nos títulos e Livvic na leitura e nos controles; pesos 400 e 500. -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fahkwang:ital,wght@0,400;0,500;1,400;1,500&family=Livvic:ital,wght@0,400;0,500;1,400;1,500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Fahkwang:ital,wght@0,400;0,500;1,400;1,500&family=Livvic:ital,wght@0,400;0,500;1,400;1,500&display=swap" rel="stylesheet">
 
 <style>
 :root {
@@ -616,6 +616,204 @@ body.modal-aberto {
   .barra-compra-fixa .pill { min-height: 48px; padding: 12px 18px; white-space: nowrap; }
   body { padding-bottom: 92px; }
 }
+
+/* ===============================================================
+   VERDE PROFUNDO (19/12/2026, estilo escolhido pela Larissa)
+   Verde escuro fechado, título serifado em creme, botão e selo
+   em dourado, anéis do ciclo. Camada sobre a estrutura atual:
+   pixel, consentimento, checkout e textos legais intactos.
+   =============================================================== */
+:root {
+  --vp-fundo: #0E241A;
+  --vp-fundo-2: #122C20;
+  --vp-fundo-3: #173625;
+  --vp-cartao: #16301F;
+  --vp-creme: #F5EFE3;
+  --vp-creme-suave: #D9DEC9;
+  --vp-creme-fraco: #B9C4AC;
+  --vp-dourado: #D9A94F;
+  --vp-dourado-claro: #EBCB8B;
+  --vp-dourado-texto: #1A2B1C;
+  --vp-linha: rgba(217, 169, 79, .38);
+  --vp-linha-suave: rgba(245, 239, 227, .14);
+  --serifada: 'Fraunces', Georgia, 'Times New Roman', serif;
+}
+html { color-scheme: dark; }
+body { background: var(--vp-fundo); color: var(--vp-creme-suave); }
+::selection { background: var(--vp-dourado); color: var(--vp-dourado-texto); }
+h1,h2,h3,h4,h5 { font-family: var(--serifada); color: var(--vp-creme); font-weight: 560; letter-spacing: -.01em; }
+strong { color: var(--vp-creme); }
+a { color: var(--vp-dourado-claro); }
+:focus-visible { outline-color: var(--vp-dourado); }
+.fundo-base { background: var(--vp-fundo); }
+.fundo-alt { background: var(--vp-fundo-2); }
+
+/* Cabeçalho */
+.site-header { position: relative; z-index: 2; }
+.wordmark { color: var(--vp-creme); font-family: var(--serifada); }
+.site-header nav a { color: var(--vp-creme-suave); }
+@media (hover: hover) and (pointer: fine) {
+  .site-header nav a:hover, .rodape a:hover { color: var(--vp-dourado-claro); }
+  .pill-cheio:hover { background: var(--vp-dourado-claro); }
+  .pill-fantasma:hover { background: rgba(217,169,79,.22); }
+  .gallery-controls button:hover { background: rgba(217,169,79,.18); }
+  .faq summary:hover { color: var(--vp-dourado-claro); }
+}
+
+/* Botões dourados e linha de confiança */
+.pill-cheio { background: var(--vp-dourado); color: var(--vp-dourado-texto); font-weight: 600; box-shadow: 0 10px 28px -8px rgba(217,169,79,.45); }
+.pill-fantasma { background: transparent; color: var(--vp-dourado-claro); border: 1px solid var(--vp-linha); }
+.linha-confianca { margin-top: 14px; font-size: 14px; color: var(--vp-creme-fraco); display: flex; flex-wrap: wrap; gap: 6px 14px; }
+.linha-confianca span::before { content: '✓ '; color: var(--vp-dourado); font-weight: 600; }
+.chamada-final .linha-confianca { justify-content: center; }
+
+/* Primeira dobra com anéis do ciclo */
+.hero { position: relative; overflow: hidden; background:
+  radial-gradient(900px 620px at 88% -10%, var(--vp-fundo-3) 0%, transparent 62%),
+  radial-gradient(700px 520px at -12% 108%, var(--vp-fundo-2) 0%, transparent 60%),
+  var(--vp-fundo); }
+.hero::before, .hero::after { content: ''; position: absolute; border: 1px solid var(--vp-linha); border-radius: 50%; pointer-events: none; }
+.hero::before { width: 560px; height: 560px; right: -190px; top: 34%; animation: vp-girar 90s linear infinite; }
+.hero::after { width: 400px; height: 400px; right: -110px; top: calc(34% + 80px); border-color: rgba(217,169,79,.22); animation: vp-girar 70s linear infinite reverse; }
+@keyframes vp-girar { to { transform: rotate(360deg); } }
+.hero .env { position: relative; z-index: 1; }
+.selo-desafio { display: inline-block; padding: 9px 22px; border: 1px solid var(--vp-dourado); border-radius: var(--r-pill); color: var(--vp-dourado-claro); font-size: 13px; font-weight: 600; letter-spacing: .22em; margin-bottom: 28px; }
+.hero h1 { font-size: clamp(38px, 4.6vw, 64px); }
+.hero .slogan-ritmo { color: var(--vp-dourado-claro); }
+.hero .apoio-preco { color: var(--vp-creme-suave); }
+.hero-notes { border-top: 1px solid var(--vp-linha-suave); }
+.colagem::before { background: radial-gradient(circle, rgba(217,169,79,.20), rgba(217,169,79,.04) 68%); }
+.artefato { background: var(--vp-cartao); border: 1px solid var(--vp-linha-suave); box-shadow: 0 24px 48px -18px rgba(0,0,0,.55); }
+.artefato figcaption { color: var(--vp-creme-fraco); }
+
+/* Selo circular de garantia */
+.selo-garantia { width: 132px; height: 132px; border: 2px solid var(--vp-dourado); border-radius: 50%; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; color: var(--vp-creme); background: rgba(14,36,26,.88); box-shadow: inset 0 0 0 5px var(--vp-fundo), inset 0 0 0 6px var(--vp-linha); flex: 0 0 auto; }
+.selo-garantia .selo-numero { font-family: var(--serifada); font-size: 44px; line-height: 1; }
+.selo-garantia .selo-texto { font-size: 11px; font-weight: 600; letter-spacing: .14em; margin-top: 4px; max-width: 10ch; }
+.selo-hero { position: absolute; right: 2%; bottom: 4%; z-index: 3; }
+
+/* Cena de dor em três frases */
+.cena-dor { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 40px; }
+.cena-cartao { padding: 28px; background: var(--vp-cartao); border: 1px solid var(--vp-linha-suave); border-top: 3px solid var(--vp-dourado); border-radius: 18px; }
+.cena-cartao .cena-dia { font-size: 13px; font-weight: 600; letter-spacing: .2em; color: var(--vp-dourado-claro); margin-bottom: 12px; }
+.cena-cartao p { font-size: 17px; margin: 0; }
+.cena-alivio { grid-column: 1 / -1; font-family: var(--serifada); font-size: clamp(22px, 2.6vw, 30px); line-height: 1.4; color: var(--vp-creme); max-width: 34ch; margin-top: 8px; }
+.dor-destaque { background: var(--vp-fundo-3); border: 1px solid var(--vp-linha); }
+.dor-destaque p { color: var(--vp-creme); }
+
+/* Benefícios numerados */
+.beneficios-grade { list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 48px; }
+.beneficio { display: flex; gap: 20px; padding: 30px; background: var(--vp-cartao); border: 1px solid var(--vp-linha-suave); border-radius: 20px; }
+.beneficio .beneficio-numero { font-family: var(--serifada); font-size: 40px; line-height: 1; color: var(--vp-dourado); flex: 0 0 auto; }
+.beneficio h3 { font-size: 21px; margin-bottom: 8px; }
+.beneficio p { font-size: 16px; margin: 0; }
+
+/* Para quem é e para quem não é */
+.para-quem-grade { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 48px; }
+.para-quem-cartao { padding: 36px; border-radius: 24px; border: 1px solid var(--vp-linha-suave); background: var(--vp-cartao); }
+.para-quem-cartao.nao-e { background: transparent; }
+.para-quem-cartao h3 { font-size: 26px; margin-bottom: 22px; }
+.para-quem-cartao ul { list-style: none; display: grid; gap: 16px; }
+.para-quem-cartao li { display: flex; gap: 12px; font-size: 16px; }
+.para-quem-cartao .marca { color: var(--vp-dourado); font-weight: 600; flex: 0 0 18px; }
+.para-quem-cartao.nao-e .marca { color: var(--vp-creme-fraco); }
+
+/* Blocos e cartões existentes no tema escuro */
+.primeiro-dia { background: var(--vp-cartao); border: 1px solid var(--vp-linha-suave); }
+.miniatura-etapa { background: var(--vp-fundo-3); }
+.card-etapa:nth-child(2) .miniatura-etapa { background: var(--vp-cartao); }
+.card-ritmo { background: var(--vp-cartao); border: 1px solid var(--vp-linha); }
+.bullet-check, .bullet-x, .ico, .check-oferta { color: var(--vp-dourado); }
+.destaque-visual-entrega { background: var(--vp-fundo-3); border: 1px solid var(--vp-linha-suave); }
+.col-ritmo { background: var(--vp-cartao); border: 1px solid var(--vp-linha); }
+.gallery-controls button { background: var(--vp-cartao); color: var(--vp-creme-suave); border: 1px solid var(--vp-linha-suave); }
+.gallery-controls button[aria-pressed="true"] { background: var(--vp-dourado); color: var(--vp-dourado-texto); }
+.gallery-enhanced { background: var(--vp-cartao); border: 1px solid var(--vp-linha-suave); }
+.galeria-card figcaption { color: var(--vp-creme); font-family: var(--serifada); }
+.observacao-importante { border-left: 3px solid var(--vp-dourado); padding-left: 28px; }
+.negacao-card p { color: var(--vp-creme); }
+
+/* 4 fases como espinha visual, acendendo uma a uma */
+.contagem-28 { display: flex; align-items: baseline; gap: 14px; margin-top: 36px; font-size: 17px; color: var(--vp-creme-suave); }
+.contagem-28 .contagem-numero { font-family: var(--serifada); font-size: 64px; line-height: 1; color: var(--vp-dourado); min-width: 2ch; }
+.fases-grade { position: relative; }
+.fases-grade::before { content: ''; position: absolute; left: 24px; right: 24px; top: 24px; height: 1px; background: linear-gradient(90deg, transparent, var(--vp-linha), transparent); }
+.card-fase { position: relative; padding: 0 6px; opacity: .45; transition: opacity .7s var(--ease-out); }
+.card-fase.acesa { opacity: 1; }
+.fase-lua { background: var(--vp-fundo-3); border: 1px solid var(--vp-linha); position: relative; z-index: 1; }
+.lua-1::after, .lua-3::after { background: var(--vp-dourado); }
+.lua-2 { background: var(--vp-dourado); }
+.card-fase.acesa .fase-lua { box-shadow: 0 0 0 6px rgba(217,169,79,.14); }
+
+/* Oferta */
+.lista-oferta { background: var(--vp-cartao); border: 1px solid var(--vp-linha); }
+.preco-grande { color: var(--vp-creme); font-family: var(--serifada); }
+.sub-oferta { color: var(--vp-dourado-claro); }
+.bloco-garantia { background: var(--vp-fundo-3); border: 1px solid var(--vp-linha); display: flex; gap: 24px; align-items: center; }
+.bloco-garantia .selo-garantia { width: 104px; height: 104px; }
+.bloco-garantia .selo-numero { font-size: 36px; }
+.selo-kiwify { color: var(--vp-creme-fraco); }
+
+/* Perguntas frequentes, chamada final e rodapé */
+.faq details { background: var(--vp-cartao); border: 1px solid var(--vp-linha-suave); }
+.faq summary { color: var(--vp-creme); }
+.faq summary::after { color: var(--vp-dourado); }
+.chamada-final { position: relative; overflow: hidden; background:
+  radial-gradient(760px 520px at 50% -18%, var(--vp-fundo-3) 0%, transparent 64%),
+  var(--vp-fundo-2); }
+.chamada-final::before { content: ''; position: absolute; width: 520px; height: 520px; left: 50%; top: -300px; transform: translateX(-50%); border: 1px solid var(--vp-linha); border-radius: 50%; pointer-events: none; }
+.chamada-final .env { position: relative; z-index: 1; }
+.chamada-destaque-frase { color: var(--vp-dourado-claro); font-family: var(--serifada); font-size: 24px; }
+.rodape { background: var(--vp-fundo); border-top: 1px solid var(--vp-linha-suave); }
+.rodape .marca-rodape { color: var(--vp-creme); font-family: var(--serifada); }
+.rodape .links button, .rodape .links a { color: var(--vp-creme-suave); }
+.rodape .aviso { color: var(--vp-creme-fraco); }
+.rodape a { color: var(--vp-dourado-claro) !important; }
+
+/* Cookies, modais e barra fixa no tema escuro */
+.banner-cookies { background: var(--vp-fundo-3); border-top: 1px solid var(--vp-linha); }
+.banner-cookies-texto { color: var(--vp-creme-suave); }
+.banner-cookies-titulo { color: var(--vp-creme); }
+.btn-cookie-primario { background: var(--vp-dourado); color: var(--vp-dourado-texto); font-weight: 600; }
+.btn-cookie-secundario { color: var(--vp-creme); border: 1px solid var(--vp-linha); }
+.btn-cookie-detalhes { color: var(--vp-creme-fraco); }
+@media (hover: hover) and (pointer: fine) {
+  .btn-cookie-primario:hover { background: var(--vp-dourado-claro); }
+  .btn-cookie-secundario:hover { background: rgba(217,169,79,.14); }
+  .btn-cookie-detalhes:hover { color: var(--vp-dourado-claro); }
+  .modal-fechar:hover, .modal-fechar:focus-visible { color: var(--vp-dourado-claro); }
+}
+.modal-overlay { background: rgba(6, 18, 12, .78); }
+.modal-conteudo { background: var(--vp-fundo-2); border: 1px solid var(--vp-linha-suave); }
+.modal-conteudo h3, .modal-conteudo h4 { color: var(--vp-creme); }
+.modal-conteudo p, .modal-conteudo li { color: var(--vp-creme-suave); }
+.modal-conteudo a { color: var(--vp-dourado-claro); }
+.modal-fechar { color: var(--vp-creme-fraco); }
+.categoria-cookie-item { background: var(--vp-cartao); }
+.categoria-cookie-topo h5 { color: var(--vp-creme); }
+.cookie-status-fixo { color: var(--vp-dourado-texto); background: var(--vp-dourado); }
+input[type="checkbox"] { accent-color: var(--vp-dourado); }
+
+/* Entrada suave dos blocos ao rolar (ativada pelo script de movimento) */
+.vp-entrar { opacity: 0; transform: translateY(22px); transition: opacity .7s var(--ease-out), transform .7s var(--ease-out); }
+.vp-entrar.vp-dentro { opacity: 1; transform: none; }
+
+@media (max-width: 760px) {
+  .hero::before { width: 380px; height: 380px; right: -180px; top: 52%; }
+  .hero::after { width: 260px; height: 260px; right: -120px; top: calc(52% + 60px); }
+  .selo-hero { width: 104px; height: 104px; right: 0; bottom: 1%; }
+  .selo-hero .selo-numero { font-size: 36px; }
+  .cena-dor, .beneficios-grade, .para-quem-grade { grid-template-columns: 1fr; }
+  .bloco-garantia { flex-direction: column; align-items: flex-start; }
+  .fases-grade::before { display: none; }
+  .barra-compra-fixa { background: var(--vp-fundo-3); border-color: var(--vp-linha); color: var(--vp-creme-suave); box-shadow: 0 12px 32px rgba(0,0,0,.5); }
+  .barra-compra-fixa strong { color: var(--vp-creme); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .card-fase { opacity: 1; }
+  .vp-entrar { opacity: 1; transform: none; }
+}
+
 </style>
 
 <!-- Script de Controle do Meta Pixel (Executado apenas mediante Consentimento LGPD) -->
@@ -691,6 +889,7 @@ function carregarMetaPixel() {
 
     <div class="texto">
 
+      <p class="selo-desafio">DESAFIO 28 DIAS</p>
       <h1 id="titulo-principal">Você não precisa de mais disciplina. Precisa de um plano de 28 dias montado para a sua vida.</h1>
 
       <div class="bloco-sub">
@@ -703,11 +902,12 @@ function carregarMetaPixel() {
       </div>
 
       <p class="apoio-preco">R$ 37, pagamento único, acesso vitalício. Garantia de 7 dias.</p>
-      <p class="apoio-preco">Compra pela Kiwify, no Pix ou no cartão. Acesso enviado para o seu e-mail logo após a confirmação.</p>
+      <p class="linha-confianca"><span>Compra segura pela Kiwify</span><span>Pix ou cartão</span><span>Acesso enviado para o seu e-mail</span></p>
 
     </div>
 
     <div class="colagem-wrap">
+      <div class="selo-garantia selo-hero" aria-label="Garantia de 7 dias"><span class="selo-numero">7</span><span class="selo-texto">DIAS DE GARANTIA</span></div>
       <div class="colagem" aria-label="Capturas reais do aplicativo Meu Ritmo: check-in diário de energia, painel do dia e tarefas por período.">
         <figure class="artefato f1">
           <div class="quadro">
@@ -760,6 +960,22 @@ function carregarMetaPixel() {
 
     <div class="dor-conclusao">
       <p>Talvez você não precise de mais disciplina. Precisa de uma forma de se organizar que considere a vida que você realmente tem.</p>
+    </div>
+
+    <div class="cena-dor">
+      <div class="cena-cartao revelar">
+        <p class="cena-dia">SEGUNDA</p>
+        <p>Você monta a lista perfeita, com tudo o que precisa resolver na semana.</p>
+      </div>
+      <div class="cena-cartao revelar">
+        <p class="cena-dia">QUARTA</p>
+        <p>Um imprevisto muda o dia, a energia cai e a lista fica esquecida no aplicativo.</p>
+      </div>
+      <div class="cena-cartao revelar">
+        <p class="cena-dia">DOMINGO</p>
+        <p>Vem a culpa de recomeçar do zero, como se o problema fosse você.</p>
+      </div>
+      <p class="cena-alivio">O problema não é a sua disciplina. É o plano que não conhece a sua vida.</p>
     </div>
   </div>
 </section>
@@ -894,6 +1110,45 @@ function carregarMetaPixel() {
 </section>
 
 <!-- ===============================================================
+     BENEFÍCIOS NUMERADOS EM CENA DO DIA A DIA
+     =============================================================== -->
+<section id="beneficios" class="fundo-base r-xl" aria-labelledby="titulo-beneficios">
+  <div class="env">
+    <h2 id="titulo-beneficios" class="revelar">O que muda no seu dia</h2>
+    <ol class="beneficios-grade">
+      <li class="beneficio revelar">
+        <span class="beneficio-numero" aria-hidden="true">1</span>
+        <div>
+          <h3>Você acorda sabendo o que cabe hoje</h3>
+          <p>Em vez de abrir a lista inteira da semana, você vê as prioridades do dia, nos períodos da sua rotina.</p>
+        </div>
+      </li>
+      <li class="beneficio revelar">
+        <span class="beneficio-numero" aria-hidden="true">2</span>
+        <div>
+          <h3>O imprevisto não apaga o plano</h3>
+          <p>Se o dia sair do roteiro, o check-in registra como foi e o acompanhamento continua a partir da sua realidade.</p>
+        </div>
+      </li>
+      <li class="beneficio revelar">
+        <span class="beneficio-numero" aria-hidden="true">3</span>
+        <div>
+          <h3>Sua energia entra na conta</h3>
+          <p>Semana de render mais e semana de tudo pesar pedem organizações diferentes. O plano considera suas fases.</p>
+        </div>
+      </li>
+      <li class="beneficio revelar">
+        <span class="beneficio-numero" aria-hidden="true">4</span>
+        <div>
+          <h3>Você termina sabendo o que funciona para você</h3>
+          <p>O relatório mostra seus padrões de organização e rotina, e o planner ajuda a continuar depois dos 28 dias.</p>
+        </div>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<!-- ===============================================================
      SEÇÃO 6. O QUE VOCÊ RECEBE (8 ENTREGAS)
      =============================================================== -->
 <section id="o-que-recebe" class="fundo-alt r-xl" aria-labelledby="titulo-recebe">
@@ -979,6 +1234,7 @@ function carregarMetaPixel() {
       <p class="corpo-g">Existem dias em que você se sente mais disposta. Em outros, precisa lidar com mais cansaço, menos concentração ou diferentes responsabilidades.</p>
       <p class="corpo-g" style="margin-top:var(--e12)">Mesmo assim, muitos métodos de produtividade esperam que você mantenha sempre o mesmo desempenho. O Meu Ritmo considera essas variações na forma de organizar suas demandas.</p>
       <p class="corpo-g" style="margin-top:var(--e12)">Seu plano de 28 dias é estruturado em quatro fases:</p>
+      <p class="contagem-28"><span class="contagem-numero" data-contagem="28">28</span><span>dias de plano, 4 fases, 1 check-in por dia.</span></p>
     </div>
 
     <div class="fases-grade">
@@ -1062,6 +1318,34 @@ function carregarMetaPixel() {
     </div>
 
     <p class="fecho-diferenca revelar">A grande diferença é simples: você não precisa adaptar sua vida a um planejamento genérico. O planejamento é construído a partir de você.</p>
+  </div>
+</section>
+
+<!-- ===============================================================
+     PARA QUEM É E PARA QUEM NÃO É
+     =============================================================== -->
+<section id="para-quem" class="fundo-base r-xl" aria-labelledby="titulo-para-quem">
+  <div class="env">
+    <h2 id="titulo-para-quem" class="revelar">Para quem é o Desafio 28 Dias</h2>
+    <div class="para-quem-grade">
+      <div class="para-quem-cartao revelar">
+        <h3>É para você se</h3>
+        <ul>
+          <li><span class="marca" aria-hidden="true">✓</span><span>Você começa a se organizar e abandona no meio do caminho.</span></li>
+          <li><span class="marca" aria-hidden="true">✓</span><span>Sua rotina muda de semana para semana e o planejamento fixo não acompanha.</span></li>
+          <li><span class="marca" aria-hidden="true">✓</span><span>Você quer clareza sobre suas prioridades, sem montar tudo sozinha.</span></li>
+          <li><span class="marca" aria-hidden="true">✓</span><span>Você percebe que sua energia muda ao longo do mês e quer planejar considerando isso.</span></li>
+        </ul>
+      </div>
+      <div class="para-quem-cartao nao-e revelar">
+        <h3>Não é para você se</h3>
+        <ul>
+          <li><span class="marca" aria-hidden="true">×</span><span>Você procura um planner pronto, igual para todo mundo.</span></li>
+          <li><span class="marca" aria-hidden="true">×</span><span>Você espera resultado garantido sem participar do processo.</span></li>
+          <li><span class="marca" aria-hidden="true">×</span><span>Você busca diagnóstico ou tratamento. O Meu Ritmo é organização pessoal e não substitui acompanhamento médico ou psicológico.</span></li>
+        </ul>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -1156,11 +1440,14 @@ function carregarMetaPixel() {
         <a class="pill pill-cheio pill-largo" href="https://pay.kiwify.com.br/NXZ0sjz" target="_blank" rel="noopener" aria-label="Quero começar agora. Ir para o checkout Kiwify.">Quero começar agora</a>
       </div>
 
-      <p class="selo-kiwify">Compra realizada pela Kiwify &middot; Ambiente seguro &middot; Pix ou cartão</p>
+      <p class="linha-confianca"><span>Compra segura pela Kiwify</span><span>Pix ou cartão</span><span>Garantia de 7 dias</span></p>
 
       <div class="bloco-garantia">
-        <h3>Garantia de 7 dias</h3>
-        <p>Você entra, faz o mapeamento, recebe o seu plano e usa o aplicativo por até 7 dias. Se não fizer sentido para você, pede o reembolso dentro desse prazo e recebe o valor de volta. Sem precisar justificar.</p>
+        <div class="selo-garantia" aria-hidden="true"><span class="selo-numero">7</span><span class="selo-texto">DIAS DE GARANTIA</span></div>
+        <div>
+          <h3>Garantia de 7 dias</h3>
+          <p>Você entra, faz o mapeamento, recebe o seu plano e usa o aplicativo por até 7 dias. Se não fizer sentido para você, pede o reembolso dentro desse prazo e recebe o valor de volta. Sem precisar justificar.</p>
+        </div>
       </div>
 
       <ul class="lista-oferta">
@@ -1268,7 +1555,7 @@ function carregarMetaPixel() {
      =============================================================== -->
 <section class="chamada-final fundo-alt r-xl" aria-labelledby="titulo-final">
   <div class="env">
-    <h2 id="titulo-final" class="revelar">Comece no seu ritmo</h2>
+    <h2 id="titulo-final" class="revelar">Como você quer viver os próximos 28 dias?</h2>
 
     <div class="chamada-corpo">
       <p>Suas responsabilidades são suas.</p>
@@ -1286,6 +1573,7 @@ function carregarMetaPixel() {
     <div class="acoes">
       <a class="pill pill-cheio" href="https://pay.kiwify.com.br/NXZ0sjz" target="_blank" rel="noopener" aria-label="Quero meu plano de 28 dias. Ir para o checkout Kiwify.">Quero meu plano de 28 dias</a>
     </div>
+    <p class="linha-confianca"><span>R$ 37, pagamento único</span><span>Acesso vitalício</span><span>Garantia de 7 dias</span><span>Pix ou cartão</span></p>
   </div>
 </section>
 

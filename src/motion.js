@@ -97,3 +97,62 @@ if (video && 'IntersectionObserver' in window) {
   }).observe(video);
   document.addEventListener('visibilitychange', () => { if (document.hidden) video.pause(); });
 }
+
+// Verde Profundo: blocos entrando ao rolar, fases acendendo uma a uma e
+// contagem dos 28 dias. Tudo respeita quem prefere menos movimento e nada
+// aqui bloqueia leitura, compra ou consentimento.
+const blocosRevelar = document.querySelectorAll(
+  '.cena-cartao, .beneficio, .para-quem-cartao, .card-entrega, .card-etapa, .primeiro-dia, .bloco-garantia, .observacao-importante, .dor-destaque, .frase-atraso'
+);
+if (!reduced.matches && 'IntersectionObserver' in window) {
+  const observador = new IntersectionObserver(entradas => {
+    entradas.forEach(entrada => {
+      if (!entrada.isIntersecting) return;
+      entrada.target.classList.add('vp-dentro');
+      observador.unobserve(entrada.target);
+    });
+  }, { threshold: 0.18 });
+  blocosRevelar.forEach((el, i) => {
+    el.classList.add('vp-entrar');
+    el.style.transitionDelay = `${(i % 4) * 70}ms`;
+    observador.observe(el);
+  });
+}
+
+const fases = document.querySelectorAll('.fases-grade .card-fase');
+if (fases.length && 'IntersectionObserver' in window) {
+  if (reduced.matches) {
+    fases.forEach(fase => fase.classList.add('acesa'));
+  } else {
+    const observadorFases = new IntersectionObserver(entradas => {
+      entradas.forEach(entrada => {
+        if (!entrada.isIntersecting) return;
+        fases.forEach((fase, i) => {
+          setTimeout(() => fase.classList.add('acesa'), i * 420);
+        });
+        observadorFases.disconnect();
+      });
+    }, { threshold: 0.3 });
+    observadorFases.observe(fases[0].parentElement);
+  }
+}
+
+const contagem = document.querySelector('[data-contagem]');
+if (contagem && !reduced.matches && 'IntersectionObserver' in window) {
+  const alvo = Number(contagem.dataset.contagem) || 28;
+  const observadorContagem = new IntersectionObserver(entradas => {
+    entradas.forEach(entrada => {
+      if (!entrada.isIntersecting) return;
+      observadorContagem.disconnect();
+      const inicio = performance.now();
+      const duracao = 1200;
+      const passo = agora => {
+        const progresso = Math.min((agora - inicio) / duracao, 1);
+        contagem.textContent = String(Math.round(alvo * (1 - (1 - progresso) ** 3)));
+        if (progresso < 1) requestAnimationFrame(passo);
+      };
+      requestAnimationFrame(passo);
+    });
+  }, { threshold: 0.5 });
+  observadorContagem.observe(contagem);
+}
