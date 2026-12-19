@@ -130,9 +130,9 @@ test('every referenced local asset is included in Git with matching filename cas
   assert.deepEqual(missing, [], `Assets missing from Git: ${missing.join(', ')}`);
 });
 
-test('only the offer button opens checkout, without a manual tracking handler', () => {
+test('checkout buttons open Kiwify, without a manual tracking handler', () => {
   const links = [...html.matchAll(/<a\b[^>]+href="https:\/\/pay\.kiwify\.com\.br\/NXZ0sjz"[^>]*>/g)];
-  assert.equal(links.length, 1);
+  assert.equal(links.length, 4);
   links.forEach(([tag]) => {
     assert.doesNotMatch(tag, /onclick=/);
     assert.match(tag, /target="_blank"/);
@@ -145,22 +145,22 @@ test('only the offer button opens checkout, without a manual tracking handler', 
     assert.doesNotMatch(fs.readFileSync(path.join(root, file), 'utf8'), /InitiateCheckout/);
   }
   const b = browser('all');
-  assert.deepEqual(b.calls().filter(c => c[0] === 'track').map(c => c[1]), ['PageView']);
+  assert.deepEqual(b.calls().filter(c => c[0] === 'track').map(c => c[1]), ['PageView', 'ViewContent']);
   assert.doesNotMatch(html, /<noscript>[\s\S]*facebook/);
   assert.doesNotMatch(html, /<form\b/);
 });
 
-test('other CTAs advance to the next section and there is no fixed purchase bar', () => {
+test('other CTAs advance to the next section and the mobile purchase bar exists', () => {
   const sections = [...html.matchAll(/<section\b[^>]*>[\s\S]*?<\/section>/g)].map(m => m[0]);
   const otherCtas = [...html.matchAll(/<a class="pill[^>]+href="#([^"]+)"[^>]*>/g)];
-  assert.deepEqual(otherCtas.map(m => m[1]), ['dor', 'como-funciona', 'contato']);
+  assert.deepEqual(otherCtas.map(m => m[1]), ['como-funciona']);
   for (const [tag, target] of otherCtas) {
     assert.doesNotMatch(tag, /onclick=|target=/);
     const index = sections.findIndex(section => section.includes(tag));
     const next = sections[index + 1] ?? html.match(/<footer\b[^>]*>/)[0];
     assert.match(next, new RegExp(`^<(?:section|footer)[^>]*id="${target}"`));
   }
-  assert.doesNotMatch(html, /barra-fixa|barraFixa/);
+  assert.match(html, /barra-compra-fixa/);
 });
 
 function luminance(hex) {

@@ -4,21 +4,21 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 
-<title>Meu Ritmo | Desafio 28 Dias — Organização Pessoal com IA</title>
+<title>Meu Ritmo | Desafio 28 Dias: Organização Pessoal com IA</title>
 <meta name="description" content="O Meu Ritmo é um aplicativo com inteligência artificial que transforma suas responsabilidades, metas e prioridades em um plano personalizado de 28 dias adaptado ao seu ciclo.">
 
 <meta property="og:type" content="website">
 <meta property="og:locale" content="pt_BR">
-<meta property="og:title" content="Meu Ritmo | Desafio 28 Dias — Organização Pessoal com IA">
+<meta property="og:title" content="Meu Ritmo | Desafio 28 Dias: Organização Pessoal com IA">
 <meta property="og:description" content="O Meu Ritmo é um aplicativo com inteligência artificial que transforma suas responsabilidades, metas e prioridades em um plano personalizado de 28 dias adaptado ao seu ciclo.">
 <link rel="canonical" href="https://landing-page-desafio-28-dias.vercel.app/">
 <meta property="og:url" content="https://landing-page-desafio-28-dias.vercel.app/">
 <meta property="og:image" content="https://landing-page-desafio-28-dias.vercel.app/assets/og-image.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Meu Ritmo — Organização pessoal com inteligência artificial adaptada à sua rotina e ciclo.">
+<meta property="og:image:alt" content="Meu Ritmo: organização pessoal com inteligência artificial adaptada à sua rotina e ciclo.">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Meu Ritmo | Desafio 28 Dias — Organização Pessoal com IA">
+<meta name="twitter:title" content="Meu Ritmo | Desafio 28 Dias: Organização Pessoal com IA">
 <meta name="twitter:description" content="O Meu Ritmo é um aplicativo com inteligência artificial que transforma suas responsabilidades, metas e prioridades em um plano personalizado de 28 dias.">
 <meta name="twitter:image" content="https://landing-page-desafio-28-dias.vercel.app/assets/og-image.jpg">
 
@@ -101,7 +101,7 @@ button, summary, .pill { cursor: pointer; -webkit-user-select: none; user-select
 :focus-visible { outline: 3px solid var(--acao-texto); outline-offset: 5px; }
 :target { scroll-margin-top: 32px; }
 h1,h2,h3,h4,h5 { font-family: var(--titulo); font-weight: 500; color: var(--texto-forte); text-wrap: balance; letter-spacing: -.025em; }
-h1 { font-size: clamp(44px, 6vw, 88px); line-height: 1.06; max-width: 10ch; }
+h1 { font-size: clamp(36px, 4.2vw, 60px); line-height: 1.12; max-width: 17ch; }
 h2 { font-size: clamp(32px, 4vw, 52px); line-height: 1.12; margin-bottom: 32px; }
 h3 { font-size: 24px; line-height: 1.3; margin-bottom: 16px; }
 p { text-wrap: pretty; }
@@ -271,7 +271,7 @@ strong { font-weight: 500; }
 @media (max-width: 1000px) {
   .site-header nav { gap: 16px; }
   .colagem { height: 500px; }
-  .hero h1 { font-size: clamp(44px,6vw,60px); }
+  .hero h1 { font-size: clamp(36px,5vw,52px); }
   .grade-entregas { gap: 32px; }
   .card-entrega { display: block; }
   .galeria-grid:not(.gallery-enhanced) { grid-template-columns: 1fr 1fr; }
@@ -289,7 +289,7 @@ strong { font-weight: 500; }
   .site-header nav a:not([href="#demonstracao"]) { display: none; }
   .hero { padding-top: 24px; }
   .hero .grade { grid-template-columns: 1fr; gap: 36px; }
-  .hero h1 { font-size: clamp(42px,11vw,64px); max-width: 12ch; }
+  .hero h1 { font-size: clamp(32px,9vw,44px); max-width: 17ch; }
   .hero .bloco-sub { margin-top: 24px; max-width: 48ch; }
   .corpo-g,.lead { font-size: 18px; }
   .hero .slogan-ritmo { font-size: 16px; margin-top: 16px; }
@@ -599,6 +599,23 @@ body.modal-aberto {
   .banner-cookies-acoes .btn-cookie { flex: 1 1 auto; }
 }
 
+
+.primeiro-dia { max-width: 820px; margin: 0 0 56px; padding: 40px; background: var(--secundaria-suave); border-radius: 0 64px 0 0; }
+.primeiro-dia h3 { font-size: 28px; margin-bottom: 20px; }
+.primeiro-dia ol { display: grid; gap: 14px; padding-left: 24px; }
+.primeiro-dia li { font-size: 17px; line-height: 1.6; }
+.frase-atraso { margin-top: 32px; max-width: 65ch; font-size: 20px; font-weight: 500; }
+.bloco-garantia { grid-column: 1; padding: 28px; background: var(--complementar-suave); border-radius: 0 48px 0 0; }
+.bloco-garantia h3 { font-size: 24px; margin-bottom: 10px; }
+.bloco-garantia p { font-size: 16px; margin: 0; }
+.barra-compra-fixa { display: none; }
+@media (max-width: 720px) {
+  .barra-compra-fixa { position: fixed; left: 12px; right: 12px; bottom: 12px; z-index: 60; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 16px; background: var(--base-pura); border: 1px solid var(--secundaria-borda); border-radius: 20px; box-shadow: 0 12px 32px rgba(0,0,0,.16); }
+  .barra-compra-fixa.oculta { display: none; }
+  .barra-compra-fixa .barra-preco { font-size: 14px; line-height: 1.4; }
+  .barra-compra-fixa .pill { min-height: 48px; padding: 12px 18px; white-space: nowrap; }
+  body { padding-bottom: 92px; }
+}
 </style>
 
 <!-- Script de Controle do Meta Pixel (Executado apenas mediante Consentimento LGPD) -->
@@ -635,6 +652,7 @@ function carregarMetaPixel() {
   fbq('consent', 'grant');
   fbq('init', PIXEL_ID);
   fbq('track', 'PageView');
+  fbq('track', 'ViewContent', { value: 37.00, currency: 'BRL', content_name: 'Desafio 28 Dias Meu Ritmo' });
   pixelAtivo = true;
 }
 
@@ -673,18 +691,19 @@ function carregarMetaPixel() {
 
     <div class="texto">
 
-      <h1 id="titulo-principal">Organize no seu ritmo</h1>
+      <h1 id="titulo-principal">Você não precisa de mais disciplina. Precisa de um plano de 28 dias montado para a sua vida.</h1>
 
       <div class="bloco-sub">
-        <p class="corpo-g">O Meu Ritmo é um aplicativo com inteligência artificial que transforma suas responsabilidades, metas e prioridades em um plano personalizado de 28 dias.</p>
+        <p class="corpo-g">O Meu Ritmo é um aplicativo com inteligência artificial. Você conta como é a sua vida no mapeamento, recebe um plano personalizado de 28 dias, é orientada a cada dia e, ao final, recebe um relatório dos seus padrões de organização e rotina e um planner feito para você.</p>
         <p class="slogan-ritmo">Sua vida. Seu plano. Seu ritmo.</p>
       </div>
 
       <div class="acoes">
-        <a class="pill pill-cheio" href="#dor">Conhecer o Meu Ritmo</a>
+        <a class="pill pill-cheio" href="https://pay.kiwify.com.br/NXZ0sjz" target="_blank" rel="noopener" aria-label="Quero meu plano de 28 dias. Ir para o checkout Kiwify.">Quero meu plano de 28 dias</a>
       </div>
 
-      <p class="apoio-preco">R$ 37, pagamento único. Acesso vitalício ao aplicativo.</p>
+      <p class="apoio-preco">R$ 37, pagamento único, acesso vitalício. Garantia de 7 dias.</p>
+      <p class="apoio-preco">Compra pela Kiwify, no Pix ou no cartão. Acesso enviado para o seu e-mail logo após a confirmação.</p>
 
     </div>
 
@@ -731,14 +750,8 @@ function carregarMetaPixel() {
     <h2 id="titulo-dor" class="revelar">Quando tudo se acumula</h2>
 
     <div class="dor-historia">
-      <p>Você acorda pensando em tudo o que precisa resolver.</p>
-      <p>São as responsabilidades da casa, do trabalho, os compromissos, os objetivos pessoais e aquelas tarefas que você vive deixando para depois.</p>
-      <p>Você tenta se organizar.</p>
-      <p>Compra um planner. Baixa um aplicativo. Faz uma lista. Monta uma rotina.</p>
-      <p>Por alguns dias, parece que finalmente encontrou uma solução.</p>
-      <p>Mas a vida acontece.</p>
-      <p>Surge um imprevisto. A energia muda. As prioridades se acumulam. O planejamento começa a atrasar.</p>
-      <p>E, quando percebe, você está novamente tentando descobrir por onde começar.</p>
+      <p>Você acorda pensando em tudo o que precisa resolver: casa, trabalho, compromissos, objetivos pessoais e aquelas tarefas que vivem ficando para depois.</p>
+      <p>Você tenta se organizar. Compra um planner, baixa um aplicativo, faz uma lista. Por alguns dias, parece que encontrou a solução. Aí a vida acontece, surge um imprevisto, a energia muda e o planejamento atrasa.</p>
     </div>
 
     <div class="dor-destaque revelar">
@@ -746,45 +759,8 @@ function carregarMetaPixel() {
     </div>
 
     <div class="dor-conclusao">
-      <p>Talvez você não precise de mais disciplina.</p>
-      <p>Talvez precise de uma forma de se organizar que considere a vida que você realmente tem.</p>
+      <p>Talvez você não precise de mais disciplina. Precisa de uma forma de se organizar que considere a vida que você realmente tem.</p>
     </div>
-  </div>
-</section>
-
-<!-- ===============================================================
-     SEÇÃO 3. POR QUE OS PLANNERS TRADICIONAIS NÃO FUNCIONARAM
-     =============================================================== -->
-<section id="metodos" class="fundo-base r-xl" aria-labelledby="titulo-metodos">
-  <div class="env">
-    <div class="secao3-header">
-      <h2 id="titulo-metodos" class="revelar">Um plano que se adapta</h2>
-      <p class="corpo-g">Uma rotina pronta não conhece suas responsabilidades. Um planner tradicional não sabe quais são suas prioridades. Uma lista de tarefas não considera necessariamente como sua energia varia de um dia para o outro.</p>
-      <p class="corpo-g" style="margin-top:var(--e12)">E, quando tudo depende de você decidir o que fazer, em que ordem e em qual momento, organizar-se acaba virando mais uma tarefa.</p>
-    </div>
-
-    <div class="duo-conceito">
-      <div class="card-conceito card-tradicional">
-        <h3>Planejamento tradicional</h3>
-        <ul class="lista-conceito">
-          <li><span class="bullet-x" aria-hidden="true">−</span><span>Exige adaptação da usuária.</span></li>
-          <li><span class="bullet-x" aria-hidden="true">−</span><span>Depende da organização manual.</span></li>
-          <li><span class="bullet-x" aria-hidden="true">−</span><span>Não conhece a vida individual.</span></li>
-          <li><span class="bullet-x" aria-hidden="true">−</span><span>Exige o mesmo ritmo todos os dias.</span></li>
-        </ul>
-      </div>
-
-      <div class="card-conceito card-ritmo">
-        <h3>Planejamento com contexto</h3>
-        <ul class="lista-conceito">
-          <li><span class="bullet-check"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg></span><span>Em vez de entregar um planejamento igual para todas as mulheres, ele usa as suas informações para construir um plano de ação personalizado.</span></li>
-          <li><span class="bullet-check"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg></span><span>Em vez de exigir o mesmo ritmo todos os dias, considera suas fases de energia e suas demandas reais.</span></li>
-          <li><span class="bullet-check"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg></span><span>Em vez de deixar você sozinha diante de uma lista enorme, apresenta orientações para cada dia.</span></li>
-        </ul>
-      </div>
-    </div>
-
-    <p class="fecho-secao3">Porque sua organização precisa acompanhar sua vida. Não o contrário.</p>
   </div>
 </section>
 
@@ -847,6 +823,17 @@ function carregarMetaPixel() {
       <h2 id="titulo-como" class="revelar">Da sua vida ao seu plano</h2>
     </div>
 
+    <div class="primeiro-dia revelar">
+      <h3>Como começa, no primeiro dia</h3>
+      <ol>
+        <li>Você faz a compra pela Kiwify, no Pix ou no cartão.</li>
+        <li>Recebe no seu e-mail de compra os dados de acesso ao aplicativo, em desafio28dias.app.</li>
+        <li>Responde o mapeamento, contando suas responsabilidades, metas, compromissos e como é a sua rotina.</li>
+        <li>A inteligência artificial monta o seu plano personalizado de 28 dias a partir dessas informações.</li>
+        <li>A cada dia, você segue as orientações do plano e registra seu check-in.</li>
+      </ol>
+    </div>
+
     <ol class="grade-etapas">
       <!-- Etapa 1 -->
       <li class="card-etapa">
@@ -897,6 +884,8 @@ function carregarMetaPixel() {
         <p class="destaque-etapa">Você acompanha seu plano enquanto o sistema reúne informações sobre o que funciona para você.</p>
       </li>
     </ol>
+
+    <p class="frase-atraso revelar">Se um dia sair do plano, você não perde o desafio. O check-in registra como foi, e o acompanhamento continua a partir da sua realidade, não de uma rotina perfeita.</p>
 
     <div class="fecho-etapas revelar">
       <p>E o melhor: os 28 dias não são o fim da sua organização. Eles são a base para construir uma forma mais personalizada de continuar.</p>
@@ -1161,13 +1150,18 @@ function carregarMetaPixel() {
 
 
       <p class="preco-grande">R$ 37</p>
-      <p class="condicao-oferta">Pagamento único. Sem mensalidade de acesso.</p>
+      <p class="condicao-oferta">Pagamento único. Sem mensalidade. Acesso vitalício ao aplicativo.<br>Pague no Pix ou no cartão, pela Kiwify, em ambiente seguro.</p>
 
       <div class="acoes">
-        <a class="pill pill-cheio pill-largo" href="https://pay.kiwify.com.br/NXZ0sjz" target="_blank" rel="noopener" aria-label="Quero meu plano personalizado. Ir para o checkout Kiwify.">Quero meu plano personalizado</a>
+        <a class="pill pill-cheio pill-largo" href="https://pay.kiwify.com.br/NXZ0sjz" target="_blank" rel="noopener" aria-label="Quero começar agora. Ir para o checkout Kiwify.">Quero começar agora</a>
       </div>
 
-      <p class="selo-kiwify">Compra realizada pela Kiwify &middot; Ambiente seguro &middot; Garantia de 7 dias</p>
+      <p class="selo-kiwify">Compra realizada pela Kiwify &middot; Ambiente seguro &middot; Pix ou cartão</p>
+
+      <div class="bloco-garantia">
+        <h3>Garantia de 7 dias</h3>
+        <p>Você entra, faz o mapeamento, recebe o seu plano e usa o aplicativo por até 7 dias. Se não fizer sentido para você, pede o reembolso dentro desse prazo e recebe o valor de volta. Sem precisar justificar.</p>
+      </div>
 
       <ul class="lista-oferta">
         <li><span class="check-oferta"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg></span><span>Mapeamento da sua rotina e das suas prioridades.</span></li>
@@ -1221,8 +1215,8 @@ function carregarMetaPixel() {
     </details>
 
     <details>
-      <summary>Preciso dedicar muito tempo por dia?</summary>
-      <div class="resposta"><p>O plano considera a rotina e a disponibilidade que você informa no mapeamento. Você acompanha as orientações do dia e realiza check-ins para registrar sua execução.</p></div>
+      <summary>Quanto tempo por dia eu preciso dedicar?</summary>
+      <div class="resposta"><p>O plano é montado a partir da disponibilidade que você informa no mapeamento. No dia a dia, você acompanha as orientações do seu plano e faz um check-in curto para registrar como foi a execução. Não existe uma carga fixa igual para todas, porque o plano é feito para a sua rotina.</p></div>
     </details>
 
     <details>
@@ -1241,8 +1235,24 @@ function carregarMetaPixel() {
     </details>
 
     <details>
-      <summary>O pagamento é mensal?</summary>
-      <div class="resposta"><p>Não. O valor é de R$ 37, em pagamento único, com acesso vitalício ao aplicativo.</p></div>
+      <summary>Como posso pagar?</summary>
+      <div class="resposta"><p>No Pix ou no cartão, pela Kiwify. O valor é de R$ 37, em pagamento único, com acesso vitalício ao aplicativo. Não há mensalidade.</p></div>
+    </details>
+
+
+    <details>
+      <summary>E se eu atrasar um dia?</summary>
+      <div class="resposta"><p>Você não perde o desafio. O check-in registra como o dia foi, e o acompanhamento segue a partir da sua realidade. O relatório ao final considera os registros que você fez ao longo dos 28 dias.</p></div>
+    </details>
+
+    <details>
+      <summary>Como funciona a garantia de 7 dias na prática?</summary>
+      <div class="resposta"><p>Você tem 7 dias a partir da compra para entrar no aplicativo, fazer o mapeamento e conhecer o seu plano. Se decidir que não é para você, solicita o reembolso dentro do prazo pela Kiwify e recebe o valor de volta.</p></div>
+    </details>
+
+    <details>
+      <summary>Preciso instalar algum aplicativo?</summary>
+      <div class="resposta"><p>Não precisa baixar nada de loja de aplicativos. O acesso é pelo navegador, em desafio28dias.app, com os dados enviados para o seu e-mail após a compra. Você pode salvar o atalho na tela inicial do celular para entrar com um toque.</p></div>
     </details>
 
     <details>
@@ -1270,11 +1280,11 @@ function carregarMetaPixel() {
 
       <span class="chamada-destaque-frase">Comece com a vida que você tem hoje.</span>
       <p class="chamada-sub">Desafio 28 Dias | Meu Ritmo</p>
-      <p class="chamada-preco">R$ 37, pagamento único e acesso vitalício.</p>
+      <p class="chamada-preco">R$ 37, pagamento único e acesso vitalício. Garantia de 7 dias. Pix ou cartão.</p>
     </div>
 
     <div class="acoes">
-      <a class="pill pill-cheio" href="#contato">Ver contato e informações</a>
+      <a class="pill pill-cheio" href="https://pay.kiwify.com.br/NXZ0sjz" target="_blank" rel="noopener" aria-label="Quero meu plano de 28 dias. Ir para o checkout Kiwify.">Quero meu plano de 28 dias</a>
     </div>
   </div>
 </section>
@@ -1527,5 +1537,20 @@ aplicarConsentimento(lerConsentimento(), false);
 </script>
 
 <script type="module" src="assets/site-motion.js"></script>
+
+<div class="barra-compra-fixa" id="barraCompraFixa">
+  <span class="barra-preco"><strong>R$ 37</strong>, garantia de 7 dias<br>Pix ou cartão</span>
+  <a class="pill pill-cheio" href="https://pay.kiwify.com.br/NXZ0sjz" target="_blank" rel="noopener" aria-label="Quero meu plano de 28 dias. Ir para o checkout Kiwify.">Quero meu plano de 28 dias</a>
+</div>
+<script>
+(function () {
+  var barra = document.getElementById('barraCompraFixa');
+  var oferta = document.getElementById('oferta');
+  if (!barra || !oferta || typeof IntersectionObserver !== 'function') return;
+  new IntersectionObserver(function (entradas) {
+    entradas.forEach(function (e) { barra.classList.toggle('oculta', e.isIntersecting); });
+  }, { threshold: 0.12 }).observe(oferta);
+})();
+</script>
 </body>
 </html>
