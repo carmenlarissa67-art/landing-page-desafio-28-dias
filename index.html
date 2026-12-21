@@ -25,10 +25,10 @@
 <meta name="theme-color" content="#0E241A">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 
-<!-- Tipografia Meu Ritmo: Fahkwang nos títulos e Livvic na leitura e nos controles; pesos 400 e 500. -->
+<!-- Tipografia Meu Ritmo: Fraunces nos títulos (Verde Profundo) e Livvic na leitura e nos controles. -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Fahkwang:ital,wght@0,400;0,500;1,400;1,500&family=Livvic:ital,wght@0,400;0,500;1,400;1,500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Livvic:wght@400;500;600&display=swap" rel="stylesheet">
 
 <style>
 :root {
@@ -54,7 +54,7 @@
   --fio: #E4DCEB;              /* Divisórias sutis */
 
   /* Tipografia */
-  --titulo: 'Fahkwang', 'Segoe UI', sans-serif;
+  --titulo: 'Fraunces', Georgia, 'Times New Roman', serif;
   --sans: 'Livvic', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
 
   /* Espaçamentos e Medidas */
@@ -366,7 +366,7 @@ strong { font-weight: 500; }
   position: relative;
   background: var(--base-pura);
   border: none;
-  padding: var(--e20) var(--e24) calc(var(--e20) + env(safe-area-inset-bottom, 0px));
+  padding: var(--e12) var(--e24);
   display: none;
 }
 
@@ -379,7 +379,7 @@ strong { font-weight: 500; }
   margin: 0 auto;
   display: flex;
   flex-direction: column;
-  gap: var(--e16);
+  gap: var(--e8);
 }
 
 @media (min-width: 860px) {
@@ -593,9 +593,10 @@ body.modal-aberto {
   .modal-conteudo h3 { font-size: 24px; }
   .modal-fechar { top: var(--e12); right: var(--e12); }
   .modal-conteudo .acoes { flex-direction: column; align-items: stretch; }
-  .banner-cookies { padding: var(--e16); padding-bottom: calc(var(--e16) + env(safe-area-inset-bottom, 0px)); }
-  .banner-cookies-texto { font-size: 14px; }
-  .banner-cookies-acoes .btn-cookie { flex: 1 1 auto; }
+  .banner-cookies { padding: var(--e12) var(--e16); }
+  .banner-cookies-texto { font-size: 13px; line-height: 1.4; }
+  .banner-cookies-acoes { gap: var(--e8); }
+  .banner-cookies-acoes .btn-cookie { flex: 0 1 auto; padding: 8px 14px; min-height: 40px; }
 }
 
 
@@ -853,13 +854,12 @@ function carregarMetaPixel() {
 <aside id="bannerCookies" class="banner-cookies" aria-label="Gerenciamento de privacidade e cookies" role="region">
   <div class="banner-cookies-conteudo">
     <div class="banner-cookies-texto">
-      <p class="banner-cookies-titulo"><strong>Sua privacidade é prioridade</strong></p>
-      <p>O Meta Pixel só mede visitas e cliques com sua autorização. Sua escolha fica salva neste navegador e pode ser alterada em Preferências de Cookies no rodapé.</p>
+      <p>Usamos cookies de medição (Meta Pixel) só com a sua autorização. Você pode mudar depois em Preferências de Cookies no rodapé.</p>
     </div>
     <div class="banner-cookies-acoes">
+      <button type="button" class="btn-cookie btn-cookie-primario" onclick="aceitarTodosCookies()">Aceitar</button>
       <button type="button" class="btn-cookie btn-cookie-secundario" onclick="recusarCookies()">Apenas necessários</button>
-      <button type="button" class="btn-cookie btn-cookie-detalhes" onclick="abrirModal('modal-cookies')">Personalizar preferências</button>
-      <button type="button" class="btn-cookie btn-cookie-primario" onclick="aceitarTodosCookies()">Aceitar todos</button>
+      <button type="button" class="btn-cookie btn-cookie-detalhes" onclick="abrirModal('modal-cookies')">Personalizar</button>
     </div>
   </div>
 </aside>
@@ -1201,6 +1201,7 @@ function carregarMetaPixel() {
           <figure class="artefato">
             <div class="quadro">
               <picture>
+                <source srcset="assets/IMG_4719.webp" type="image/webp">
                 <img loading="lazy" decoding="async" src="assets/IMG_4719.PNG" width="1178" height="2399" alt="Captura de tela do aplicativo Meu Ritmo: painel de navegação destacando o acesso ao Relatório Personalizado e ao Planner Cíclico gerados ao final dos 28 dias.">
               </picture>
             </div>
@@ -1379,7 +1380,8 @@ function carregarMetaPixel() {
       <figure class="galeria-card">
         <div class="quadro">
           <picture>
-            <img loading="lazy" decoding="async" src="assets/IMG_4720.PNG" width="1178" height="2427" alt="Captura de tela do aplicativo Meu Ritmo: acompanhamento detalhado dos 28 dias organizados por ciclo e fases lunares.">
+            <source srcset="assets/IMG_4720.webp" type="image/webp">
+                <img loading="lazy" decoding="async" src="assets/IMG_4720.PNG" width="1178" height="2427" alt="Captura de tela do aplicativo Meu Ritmo: acompanhamento detalhado dos 28 dias organizados por ciclo e fases lunares.">
           </picture>
         </div>
         <figcaption>Os 28 dias</figcaption>
@@ -1390,7 +1392,8 @@ function carregarMetaPixel() {
       <figure class="galeria-card">
         <div class="quadro">
           <picture>
-            <img loading="lazy" decoding="async" src="assets/IMG_4722.PNG" width="1178" height="2296" alt="Captura de tela do aplicativo Meu Ritmo: ferramenta de matriz de priorização dividida nos quadrantes Fazer, Planejar, Delegar e Eliminar.">
+            <source srcset="assets/IMG_4722.webp" type="image/webp">
+                <img loading="lazy" decoding="async" src="assets/IMG_4722.PNG" width="1178" height="2296" alt="Captura de tela do aplicativo Meu Ritmo: ferramenta de matriz de priorização dividida nos quadrantes Fazer, Planejar, Delegar e Eliminar.">
           </picture>
         </div>
         <figcaption>Matriz de priorização</figcaption>

@@ -21,7 +21,7 @@
   --fio: #E4DCEB;              /* Divisórias sutis */
 
   /* Tipografia */
-  --titulo: 'Fahkwang', 'Segoe UI', sans-serif;
+  --titulo: 'Fraunces', Georgia, 'Times New Roman', serif;
   --sans: 'Livvic', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
 
   /* Espaçamentos e Medidas */
@@ -333,7 +333,7 @@ strong { font-weight: 500; }
   position: relative;
   background: var(--base-pura);
   border: none;
-  padding: var(--e20) var(--e24) calc(var(--e20) + env(safe-area-inset-bottom, 0px));
+  padding: var(--e12) var(--e24);
   display: none;
 }
 
@@ -346,7 +346,7 @@ strong { font-weight: 500; }
   margin: 0 auto;
   display: flex;
   flex-direction: column;
-  gap: var(--e16);
+  gap: var(--e8);
 }
 
 @media (min-width: 860px) {
@@ -560,9 +560,10 @@ body.modal-aberto {
   .modal-conteudo h3 { font-size: 24px; }
   .modal-fechar { top: var(--e12); right: var(--e12); }
   .modal-conteudo .acoes { flex-direction: column; align-items: stretch; }
-  .banner-cookies { padding: var(--e16); padding-bottom: calc(var(--e16) + env(safe-area-inset-bottom, 0px)); }
-  .banner-cookies-texto { font-size: 14px; }
-  .banner-cookies-acoes .btn-cookie { flex: 1 1 auto; }
+  .banner-cookies { padding: var(--e12) var(--e16); }
+  .banner-cookies-texto { font-size: 13px; line-height: 1.4; }
+  .banner-cookies-acoes { gap: var(--e8); }
+  .banner-cookies-acoes .btn-cookie { flex: 0 1 auto; padding: 8px 14px; min-height: 40px; }
 }
 
 
